@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>머티리얼 체인저 사용 설명서</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>머티리얼 체인저 <span>사용 설명서</span></h1>
+        <div class="subtitle">JSON 파일 하나로 캐릭터 머티리얼을 블루프린트에서 실시간으로 교체하는 Warudo 플러그인</div>
+    </header>
+
+    <section>
+        <h2>이 툴은 무엇인가요?</h2>
+        <p>아바타의 특정 머티리얼을 사용하는 메시 전체를 한 번에 교체합니다.</p>
+        <p>예를 들어 <span class="inline-code">Cloth</span> 머티리얼을 사용하는 메시가 5개라면, 노드 하나만 실행하면 5개 모두 <span class="inline-code">Cloth_Sub</span>로 즉시 변경됩니다. 되돌리는 것도 마찬가지입니다.</p>
+    </section>
+
+    <section>
+        <h2>Step 1. Unity에서 JSON 생성</h2>
+        <p>Unity 패키지를 임포트하고 에디터 툴로 머티리얼 그룹을 설정한 뒤 JSON을 내보냅니다.</p>
+
+        <ol>
+            <li>제공된 <strong>MaterialChanger.unitypackage</strong> 파일을 Unity 프로젝트에 임포트합니다.</li>
+            <li>Unity 상단 메뉴 <strong>Tools → Material Changer Exporter</strong>를 클릭합니다.</li>
+            <li>
+                <strong>그룹 등록:</strong><br>
+                그룹 이름을 입력하고, <strong>[디폴트] 기준 머티리얼</strong> 슬롯에 원본 머티리얼을 드래그합니다. (예: <span class="inline-code">Cloth</span>)<br>
+                변형 목록에 <span class="inline-code">+ 변형 추가</span>를 눌러 이름과 변형 머티리얼을 등록합니다. (예: 실버 → <span class="inline-code">Cloth_Sub</span>)<br>
+                완료 후 <span class="inline-code">+ 그룹 추가</span>를 클릭합니다.
+            </li>
+            <li>
+                <strong>Mat_Changer 자동 생성 및 JSON 내보내기:</strong><br>
+                아바타 루트를 드래그해서 넣은 뒤 <span class="inline-code">⚙ Mat_Changer 자동 생성</span> 버튼을 클릭합니다.<br>
+                아바타 prefab 안에 변형 머티리얼이 등록된 <span class="inline-code">Mat_Changer</span> 오브젝트가 자동으로 생성됩니다.<br>
+                이후 <strong>JSON 내보내기</strong>로 저장합니다.
+
+                <div class="inner-tip">
+                    💡 <strong>디폴트 머티리얼은 Mat_Changer에 넣지 않아도 됩니다.</strong> 플러그인이 캐릭터 메시에서 자동으로 찾아옵니다. 변형 머티리얼만 넣으면 됩니다.
+                </div>
+            </li>
+        </ol>
+
+        <div class="screenshot-container">
+            <img src="1.png" alt="머티리얼 체인저 Unity 에디터 창">
+            <div class="screenshot-caption">▲ Material Changer Exporter 에디터 창</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Step 2. Warudo 플러그인 설치</h2>
+        <p>제공된 <strong>MaterialChanger.warudo</strong> 파일 하나를 아래 경로에 넣습니다.</p>
+
+        <div class="callout">
+            <div class="callout-title">📌 플러그인 파일 경로</div>
+            <pre><code>C:\Program Files (x86)\Steam\steamapps\common\Warudo\Warudo_Data\StreamingAssets\Plugins\MaterialChanger.warudo</code></pre>
+            <p style="margin-top: 10px; margin-bottom: 0;">Warudo를 실행하면 플러그인이 자동으로 인식됩니다.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2>Step 3. Warudo 에셋 추가</h2>
+        <p>Warudo 에디터에서 에셋을 추가하고 캐릭터와 JSON을 연결합니다.</p>
+
+        <ol>
+            <li>에셋 추가 버튼 클릭 → <strong>머티리얼</strong> 카테고리 → <strong>머티리얼 체인저</strong>를 선택합니다.</li>
+        </ol>
+
+        <div class="screenshot-container">
+            <img src="2.png" alt="Warudo 에셋 추가 화면">
+            <div class="screenshot-caption">▲ 에셋 추가 화면에서 머티리얼 체인저 선택</div>
+        </div>
+
+        <ol start="2">
+            <li>
+                <strong>캐릭터 및 JSON 경로 설정:</strong><br>
+                캐릭터 슬롯에 아바타를 연결합니다.<br>
+                JSON 경로는 Warudo 폴더 안 <span class="inline-code">StreamingAssets</span>에 원하는 폴더를 만들고 JSON 파일을 넣은 뒤, 폴더명부터 입력합니다.<br>
+                예를 들어 <span class="inline-code">StreamingAssets\머티리얼\</span> 폴더에 넣었다면:
+
+                <div class="callout" style="margin-top: 12px;">
+                    <div class="callout-title">📌 JSON 경로 입력 예시</div>
+                    <pre><code>머티리얼\material_changer.json</code></pre>
+                </div>
+
+                <div class="inner-tip">
+                    💡 경로가 올바르면 자동으로 <strong>로드 완료!</strong> 알림이 표시됩니다. 씬이 바뀌어도 에셋이 자동으로 유지되므로 별도 재설정이 필요 없습니다.
+                </div>
+            </li>
+        </ol>
+
+        <div class="screenshot-container">
+            <img src="3.png" alt="머티리얼 체인저 에셋 설정 화면">
+            <div class="screenshot-caption">▲ 머티리얼 체인저 에셋 설정 화면</div>
+        </div>
+    </section>
+
+    <section>
+        <h2>Step 4. 블루프린트 노드 연결</h2>
+        <p>블루프린트에서 노드를 추가하고 에셋을 연결합니다.</p>
+
+        <div class="screenshot-container">
+            <img src="4.png" alt="머티리얼 변경 / 초기화 노드">
+            <div class="screenshot-caption">▲ 머티리얼 변경 노드(좌)와 머티리얼 초기화 노드(우)</div>
+        </div>
+
+        <h3><span class="node-badge badge-purple">머티리얼 변경</span></h3>
+        <div class="concept-box" style="border-left: 4px solid var(--accent-purple);">
+            <p class="node-desc">에셋을 연결하고 그룹과 변형을 선택합니다. 실행 시 해당 그룹의 디폴트 머티리얼을 사용하는 메시 전체가 선택한 변형으로 교체됩니다.</p>
+            <p class="warn-note">⚠️ <strong>원래 머티리얼로 돌아가려면?</strong> 변형 선택에서 <strong>디폴트</strong>를 선택하면 원래 머티리얼로 복원됩니다.</p>
+        </div>
+
+        <h3><span class="node-badge badge-green">머티리얼 초기화</span></h3>
+        <div class="concept-box" style="border-left: 4px solid var(--accent-green);">
+            <p class="node-desc">그룹을 선택하면 해당 그룹만, 비워두면 전체 그룹을 한 번에 디폴트 머티리얼로 복원합니다.</p>
+        </div>
+
+        <div class="callout" style="border-left-color: #7c6fe0;">
+            <div class="callout-title" style="color: #b57bed;">💡 작동 원리</div>
+            <p style="margin: 0;">노드 실행 시 그룹의 디폴트 + 변형 머티리얼 이름을 기준으로 캐릭터 전체 메시를 스캔해 매칭되는 메시를 모두 교체합니다.</p>
+        </div>
+    </section>
+</div>
+
+</body>
+</html>
